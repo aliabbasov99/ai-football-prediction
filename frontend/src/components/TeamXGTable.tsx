@@ -65,6 +65,12 @@ export function TeamXGTable({ teams }: { teams: TeamXGStats[] }) {
                     <StatCell stats={team[col.key]} />
                   </td>
                 ))}
+                {/* Oynanan oyun sayı. Bu xana əvvələr yazılmırdı, ona görə
+                    qalan bütün sütunlar bir yerə sola sürüşürdü: "Xal" sütununda
+                    forma, "M" sütununda isə xal göstərilirdi. */}
+                <td className="px-3 py-2.5 text-right tabular-nums text-ink-muted">
+                  {team.won + team.drawn + team.lost}
+                </td>
                 <td className="px-3 py-2.5 text-right tabular-nums text-ink-muted">{team.won}</td>
                 <td className="px-3 py-2.5 text-right tabular-nums text-ink-muted">{team.drawn}</td>
                 <td className="px-3 py-2.5 text-right tabular-nums text-ink-muted">{team.lost}</td>
