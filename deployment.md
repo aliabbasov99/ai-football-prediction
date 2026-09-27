@@ -2,18 +2,26 @@
 
 ## Memarlıq
 
+Hər iki komponent Vercel-də yaşayır; MongoDB Atlas xaricdədir.
+
 ```
-[İstifadəçi] → Vercel (Next.js Frontend)
-                       ↓ (API sorğuları)
-                  Backend Server (FastAPI + Telegram Bot)
-                       ↓
-                  MongoDB (Atlas və ya VPS-də)
+[İstifadəçi] → Vercel (Next.js frontend,  frontend/)
+                     ↓ /api/*  →  BACKEND_URL
+               Vercel (Express API + crawler-lar,  server/)
+                     ↓
+               MongoDB Atlas
 ```
 
-- **Frontend**: Next.js 16 — Vercel-ə deploy olunur
-- **Backend**: FastAPI (Python) — VPS və ya Railway/Render/Host maral kimi xidmətdə işləyir
-- **Telegram Bot**: Backend-lə eyni serverdə ayrı proses kimi işləyir
-- **MongoDB**: MongoDB Atlas (pulsuz) və ya VPS-də self-hosted
+- **Backend**: Express + TypeScript (`server/`) — Vercel `@vercel/node` ilə
+- **Crawler-lar**: Express-in içində, `wreq-js` TLS fingerprint ilə. Ayrı
+  proses, ayrı xidmət, Selenium və ya Chrome yoxdur.
+- **Frontend**: Next.js 16 (`frontend/`) — ayrı Vercel layihəsi
+- **Telegram Bot**: `telegram-bot/` ayrıca işləyir, API-yə `API_BASE_URL` ilə
+  bağlanır (Vercel-da deyil, öz hostunda)
+
+Vercel-də `server/vercel.json` bütün `/api/*` sorğularını `src/index.ts`-ə
+yönləndirir və hər 12 saatda bir (`0 */12 * * *`) cron ilə pipeline-ı işə
+salır. `functions` blokunda `maxDuration: 300` — crawl daha uzun davam edə bilər.
 
 ---
 
@@ -21,122 +29,105 @@
 
 1. https://www.mongodb.com/atlas — qeydiyyatdan keç
 2. **Free cluster** yarat
-3. **Database Access** → istifadəçi adı + şifrə yarat
-4. **Network Access** → backend server-in IP ünvanını əlavə et (və ya `0.0.0.0/0` — bütün IP-lər, amma təhlükəsizlik üçün şifrə güclü olmalıdır)
-5. **Connect** → connection string-i kopyala: `mongodb+srv://user:pass@cluster.mongodb.net/`
+3. **Database Access** → istifadəçi adı + güclü şifrə yarat
+4. **Network Access** → Vercel-dən gələn IP-lər dynamic-dir, ona görə
+   `0.0.0.0/0` əlavə et. Şifrə güclü olmalıdır, çünki bu, DB-ni internətə
+   açır.
+5. **Connect** → `mongodb+srv://user:pass@cluster.mongodb.net/?retryWrites=true&w=majority`
 
 ---
 
-## 2. Backend (FastAPI)
-
-### Seçim A: VPS (Linux server)
+## 2. Backend (Express) → Vercel
 
 ```bash
-# Server-ə daxil ol (SSH)
-ssh user@server_ip
+# 1. Repo-ya push et (backend artıq `server/` qovluğundadır və commit edilib)
 
-# Dependency-lər
-sudo apt update
-sudo apt install -y python3 python3-pip python3-venv git
+# 2. Vercel → Add New Project → repo-nu seç
 
-# Chrome + ChromeDriver (Selenium üçün)
-sudo apt install -y google-chrome-stable
+# 3. Root Directory: server
+#    Framework Preset: Other
+#    Build Command:  (boş burax)
+#    Output Directory: (boş burax)
 
-# Reponu klonla
-git clone https://github.com/yourusername/ai-football-prediction.git
-cd ai-football-prediction/backend
-
-# Virtual mühit
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-
-# .env faylı yarat
-nano .env
+# 4. Environment Variables
 ```
 
-`.env` faylı:
-```env
-MONGODB_URL=mongodb+srv://user:pass@cluster.mongodb.net/
-JWT_SECRET_KEY=güclü-təsadüfi-açar
-JWT_ALGORITHM=HS256
-JWT_EXPIRE_HOURS=24
-BOT_SECRET=qolqol-bot-secret-2024
-```
+| Var | Dəyər |
+|-----|-------|
+| `MONGODB_URL` | `mongodb+srv://user:pass@cluster.mongodb.net/?retryWrites=true&w=majority` |
+| `MONGO_DB` | `football_prediction` |
+| `JWT_SECRET_KEY` | uzun təsadüfi sətir (yayımlanmış fallback var, istehsalda dəyiş) |
+| `JWT_EXPIRE_HOURS` | `24` |
+| `BOT_SECRET` | `qolqol-bot-secret-2024` |
+| `CORS_ORIGIN` | frontend-in domeni, və ya `*` |
+
+### Addımlar
+
+1. ✅ Atlas cluster yarat, `MONGODB_URL`-i yaz
+2. ✅ `server/`-i Vercel-ə bağla
+3. ✅ Dəyişənləri əlavə et, deploy et
+4. ✅ `https://<backend-domain>/api/health` → `{ "status": "ok" }`
+
+### Lokal
 
 ```bash
-# Backend-i işə sal (port 7999)
-nohup venv/bin/python main.py > backend.log 2>&1 &
-
-# Telegram botu işə sal
-cd ../telegram-bot
-nohup /usr/bin/python3 bot.py > bot.log 2>&1 &
+cd server
+npm install
+copy .env.example .env       # və ya öz məlumatlarınla yaz
+npm run dev                  # http://localhost:7999
 ```
 
-### Seçim B: Railway / Render
+### Qeydlər
 
-Railway və ya Render-də **Python** service yarat:
-
-- **Root directory**: `backend/`
-- **Start command**: `python main.py`
-- **Env vars**: `MONGODB_URL`, `JWT_SECRET_KEY`, `JWT_ALGORITHM`, `JWT_EXPIRE_HOURS`, `BOT_SECRET`
-- **Port**: `7999`
-
-> **Qeyd**: Railway/Render-də Selenium (ChromeDriver) işləməyə bilər. Scraping funksiyaları üçün VPS lazımdır.
+- `JWT_SECRET_KEY` təyin edilməyəndə kod repo-da yayımlanmış bir fallback
+  işlədir. İstehsalda mütləq dəyiş.
+- `IMPERSONATE_BROWSER` / `IMPERSONATE_OS` dəyişənləri ilə wreq-js hansı
+  brauzer/OS imzasını təqlid edəcəyini sezmək olar (default: `chrome` /
+  `windows`).
+- `SCRAPER_PROXY_URL` yalnız hələ də proxy tələb edən mənbə varsa lazımdır.
+  Hazırda belə mənbə yoxdur.
 
 ---
 
-## 3. Frontend (Vercel)
-
-### 3.1 `next.config.ts`-i yenilə
-
-API proxy `127.0.0.1:7999`-i göstərir — Vercel-də işləməz. Backend-in real URL-ini yaz:
-
-```ts
-async rewrites() {
-  return [
-    {
-      source: '/api/:path*',
-      destination: 'https://backend-url.com/api/:path*',  // Backend-in URL-i
-    },
-  ];
-},
-```
-
-### 3.2 Vercel-ə deploy
+## 3. Frontend → Vercel
 
 ```bash
-# 1. GitHub/GitLab repo-ya push et
-
-# 2. Vercel-ə daxil ol → Add New Project → GitHub repo-nu seç
-
-# 3. Root Directory: frontend/
-#    Build: next build
-#    Output: .next
-
-# 4. Environment Variables (əlavə etməyə ehtiyac yoxdur — frontend-in .env faylı yoxdur)
-
-# 5. Deploy
+# Vercel → Add New Project → eyni repo
+# Root Directory: frontend
+# Build: next build
+# Output: .next
 ```
 
-### 3.3 Custom Domain (istəyə bağlı)
+Environment variable:
 
-Vercel dashboard → Project Settings → Domains → öz domain-ini əlavə et.
+| Var | Dəyər |
+|-----|-------|
+| `BACKEND_URL` | `https://<backend-domain>` |
+
+`next.config.ts` `/api/:path*`-i `${BACKEND_URL}/api/:path*`-ə yönləndirir.
+Bu dəyişən təyin edilməyəsə default `http://127.0.0.1:7999`-dir, yəni Vercel-də
+frontend API-ni tapa bilmir.
+
+### Lokal
+
+```bash
+cd frontend
+npm install
+npm run dev                  # http://localhost:3000
+```
+
+Backend `BACKEND_URL` təyin edilmədən localhost-ə bağlanır, ona görə lokal
+üçün heç nə qurmmağa ehtiyac yoxdur.
 
 ---
 
 ## 4. Telegram Bot
 
-Telegram bot backendlə eyni serverdə işləyir. Bot token-lərini `telegram-bot/bot.py` faylında dəyiş.
+`telegram-bot/` Vercel-də deyil, öz hostunda işləyir. `bot.py` faylında
+`API_BASE_URL` dəyərini backend-in real URL-i ilə dəyiş:
 
-```bash
-cd telegram-bot
-nohup /usr/bin/python3 bot.py > bot.log 2>&1 &
-```
-
-Bot-un `API_BASE_URL` dəyərini backend-in real URL-i ilə yenilə:
 ```python
-API_BASE_URL = "https://backend-url.com"  # localhost:7999 deyil
+API_BASE_URL = "https://<backend-domain>"   # localhost:7999 deyil
 ```
 
 ---
@@ -146,16 +137,25 @@ API_BASE_URL = "https://backend-url.com"  # localhost:7999 deyil
 | Komponent | Harada | Port |
 |-----------|--------|------|
 | MongoDB Atlas | Cloud | 27017 |
-| FastAPI Backend | VPS / Railway | 7999 |
-| Telegram Bot | VPS | — |
+| Express Backend | Vercel | 443 (HTTPS) |
 | Next.js Frontend | Vercel | 443 (HTTPS) |
-| Custom Domain | Vercel DNS | 443 |
+| Telegram Bot | öz hostu | — |
 
-### Addımlar:
+### Addımlar
 
-1. ✅ MongoDB Atlas cluster yarat, connection string-i `.env`-ə yaz
-2. ✅ Backend-i VPS-də işə sal (`python main.py`)
-3. ✅ Telegram bot-u işə sal (`python bot.py`)
-4. ✅ `next.config.ts`-də proxy URL-i backend-in real URL-inə dəyiş
-5. ✅ Frontend-i Vercel-ə deploy et
-6. ✅ Hər şey işləyir — test et: frontend URL → daxil ol → məlumatlar gəlir
+1. ✅ Atlas cluster yarat, `MONGODB_URL`-i `.env`-ə yaz
+2. ✅ `server/`-i Vercel-ə deploy et
+3. ✅ `BACKEND_URL`-i frontend layihəsinə yaz
+4. ✅ `frontend/`-i Vercel-ə deploy et
+5. ✅ Bot-u işə sal
+6. ✅ Yoxla: `/api/health` → `ok`, frontend açılır, məlumatlar gəlir
+
+### Crawl-i əl ilə işə salmaq
+
+Vercel cron-u 12 saatda bir işləyir. Dərhal lazım deyilsə admin panelindən
+başlatmaq olar: `POST /api/admin/scrape-start` — göndərilən `toggles`
+massivi hansı mənbələrin işləyəcəyini göstərir. Vəziyyət
+`GET /api/admin/status-live`, log isə `log` sahəsindədir.
+
+> Crawl in-process gedir və event loop-u bloklayır, ona görə Vercel-də
+> `maxDuration` nə qədər böyükdürsə, bir o qədər mənbə yığılır.
