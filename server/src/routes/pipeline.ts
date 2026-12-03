@@ -21,9 +21,57 @@ import { scrapeMisliOdds } from "../scraper/misliCrawler";
 import { scrapeFootyStatsPredictions } from "../scraper/footystatsCrawler";
 import { scrapeWinComparatorPredictions } from "../scraper/wincomparatorCrawler";
 import { discoverWinComparatorLeagues } from "../scraper/sources/wincomparator";
+import { ingestBetimateItems, readBetimatePayload } from "../scraper/betimateIngest";
 import { collections } from "../db";
 
 export const pipelineRouter = Router();
+
+/* ------------------------------------------------------------------ *
+ * Betimate ingest — declared before the admin guard on purpose.
+ *
+ * Betimate is the one source this deployment cannot crawl, so it is scraped
+ * elsewhere and posted here. The sender is a script on someone's machine, not
+ * a signed-in browser, so requiring a JWT would mean logging in from a
+ * terminal. It is guarded by a shared key instead: `BETIMATE_INGEST_KEY` in
+ * `.env`, sent as the `x-ingest-key` header. When the key is not configured the
+ * route is closed, so a deployment that never sets it accepts nothing.
+ * ------------------------------------------------------------------ */
+pipelineRouter.post("/betimate-ingest", async (req: Request, res: Response) => {
+  const expected = process.env.BETIMATE_INGEST_KEY?.trim();
+  if (!expected) {
+    res.status(503).json({
+      status: "error",
+      message: "BETIMATE_INGEST_KEY təyin edilməyib, ingest bağlıdır.",
+    });
+    return;
+  }
+
+  const sent = String(req.headers["x-ingest-key"] ?? "");
+  if (!sent || sent !== expected) {
+    res.status(401).json({ status: "error", message: "x-ingest-key yanlışdır." });
+    return;
+  }
+
+  const items = readBetimatePayload(req.body);
+  if (!items.length) {
+    res.status(400).json({
+      status: "error",
+      message: "Gövdede melumat yoxdur. { items: [...] } ve ya birbasa array gonderin.",
+    });
+    return;
+  }
+
+  try {
+    const result = await ingestBetimateItems(items);
+    res.json({ status: "success", ...result });
+  } catch (error) {
+    res.status(500).json({
+      status: "error",
+      message: error instanceof Error ? error.message : String(error),
+    });
+  }
+});
+
 pipelineRouter.use(getCurrentUser, requireAdmin);
 
 pipelineRouter.get("/status-live", async (_req: Request, res: Response) => {

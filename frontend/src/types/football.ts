@@ -76,15 +76,26 @@ export interface MisliOdds {
   btts?: { yes?: string; no?: string };
 }
 
-/** betimate (scrape_betimate_details.py) */
+/**
+ * Betimate.
+ *
+ * Yalnız istifadəçinin şəxsi maşından gələn məlumatla dolur — `POST
+ * /api/admin/betimate-ingest` ilə. Vercel-da işləyən avtomatik crawler-də
+ * betimate YOXDUR, buna görə prodüksiyonda bu sahə həmişə boş qalır.
+ */
 export interface BetimateStats {
   home_win?: string;
   draw?: string;
   away_win?: string;
-  under_2_5?: string;
   over_2_5?: string;
+  under_2_5?: string;
   btts_yes?: string;
   btts_no?: string;
+  /** Qələbə ehtimalı faizlə, 1/X/2 üzrə. */
+  win_pct?: { home?: string; draw?: string; away?: string };
+  prediction?: string;
+  probability?: string;
+  note?: string;
 }
 
 export interface UpcomingMatch {
@@ -107,38 +118,137 @@ export interface BetimateUpcoming {
   away: UpcomingMatch[];
 }
 
-/** sportsgambler (scrape_sportsgambler_details.py) */
+/**
+ * SportsGambler (sportsgambler.com).
+ *
+ * `prediction` tam mətn şərhdir; `tip*` sahələri matç səhifəsindəki seçim
+ * kartındadır və `tip_market` həmin seçimin hansı bazara aid olduğunu deyir
+ * (179 handicap, 136 1x2, 50 over_under, 37 btts).
+ */
 export interface SportsGamblerStats {
   prediction?: string;
+  /** Proqnozlaşdırılan dəqiq hesab, e.g. "1-2". */
   correct_score?: string;
+  /** Dəqiq hesabın əmsalları, e.g. `{ "2-1": "10.50" }`. */
+  correct_score_odds?: Record<string, string>;
+  /** Əmsalları kimin verdiyi, e.g. "Stake". */
+  correct_score_book?: string;
+  /** Seçim kartının başlığı, e.g. "United To Win @ 1.97". */
+  tip?: string;
+  tip_market?: string;
+  tip_selection?: string;
+  tip_odds?: string;
+  link?: string;
 }
 
-/** wincomparator (scrape_external_details.py) */
-export interface WinComparator1X2 {
-  outcome?: string;
-  prediction?: string;
-  probability?: string;
-  odds?: string;
-}
-
+/**
+ * WinComparator (wincomparator.com).
+ *
+ * `odds` üç tərəflidir və `prediction` "1" | "X" | "2" olur — əvvəlki tipdə
+ * yazılmış `{ "1x2": { outcome, prediction, probability, odds } }` şəkil
+ * verilənlər bazasında heç vaxt yazılmayıb.
+ */
 export interface WinComparatorStats {
-  "1x2"?: WinComparator1X2;
-  under_over?: { type?: string; line?: string; probability?: string; odds?: string };
-  btts?: { type?: string; line?: string; probability?: string; odds?: string };
+  odds?: { home?: number | string; draw?: number | string; away?: number | string };
+  prediction?: string;
+  /** Qələbə ehtimalı faizlə. */
+  probability?: number | string;
+  kickoff?: string;
 }
 
-/** oddslot (scrape_external_details.py) */
+/** oddslot (oddslot.com) */
 export interface OddslotStats {
-  home_team?: string;
-  away_team?: string;
   home_percent?: string;
   away_percent?: string;
-  home_odds?: string;
-  away_odds?: string;
 }
 
-/** footystats H2H — açar söz: {home, away} (scrape_external_details.py) */
-export type FootystatsH2H = Record<string, { home: string; away: string }>;
+/** footystats komanda loqosu — səhifənin `data-img` yolu. */
+export interface FootystatsKeyStats {
+  winPercentage?: { home?: string; away?: string };
+  pointsPerGame?: { home?: string; away?: string };
+  averageGoalsScored?: { home?: string; away?: string };
+}
+
+/** Bir komandanın son 5 nəticəsi — saytın özü kimi ümumi / ev / səfır üzrə. */
+export interface FootystatsForm {
+  overall?: string;
+  home?: string;
+  away?: string;
+}
+
+/** Bir göstəricinin hər iki tərəf üzrə dəyəri + saytın öz "Average" sütunu. */
+export interface FootystatsRate {
+  home?: string;
+  away?: string;
+  average?: string;
+}
+
+export interface FootystatsMeeting {
+  home: string;
+  score: string;
+  away: string;
+  side?: "home" | "away";
+}
+
+/** H2H bölməsi — keçmiş qarşılaşmalar və ümumi müqayisə. */
+export interface FootystatsH2H {
+  matches?: number;
+  homeWins?: number;
+  awayWins?: number;
+  draws?: number;
+  homeShare?: string;
+  drawShare?: string;
+  awayShare?: string;
+  meetings: FootystatsMeeting[];
+}
+
+/**
+ * FootyStats (footystats.org) — proqnoz kartı + H2H səhifəsinin statistikası.
+ *
+ * `market`/`odds` proqnoz kartından gəlir ("Over 2.5 Goals", "Home Win",
+ * "BTTS Yes"...), `match_stats` isə həmin matçın "View H2H Stats" səhifəsindən
+ * oxunur: forma (son 5 ümumi/ev/səfır), keçmiş qarşılaşmalar, qol sayı və
+ * Over/Under/BTTS ehtimal faizləri.
+ */
+export interface FootystatsMatchStats {
+  teams: { home: string; away: string };
+  form: { home: FootystatsForm; away: FootystatsForm };
+  ppg: FootystatsRate;
+  h2h: FootystatsH2H;
+  goals: { home?: string; away?: string; homeVenue?: string; awayVenue?: string };
+  rates: {
+    over25: FootystatsRate;
+    under25: FootystatsRate;
+    btts: FootystatsRate;
+    cleanSheet: FootystatsRate;
+    failedToScore: FootystatsRate;
+    possession: FootystatsRate;
+    drawFullTime: FootystatsRate;
+    shots: FootystatsRate;
+    shotsOnTarget: FootystatsRate;
+    winFirstHalf: FootystatsRate;
+    drawFirstHalf: FootystatsRate;
+    lossFirstHalf: FootystatsRate;
+    winSecondHalf: FootystatsRate;
+    drawSecondHalf: FootystatsRate;
+    lossSecondHalf: FootystatsRate;
+  };
+  /** Saytın premium-da saxladığı sətirlər — UI onları "kilitli" göstərməlidir. */
+  locked: string[];
+}
+
+export interface FootystatsStats {
+  market?: string;
+  odds?: string;
+  league?: string;
+  kickoff?: string;
+  /** H2H səhifəsinin yolu. */
+  link?: string;
+  /** Komanda loqoları, ev / səfır sırasıyla. */
+  logos?: [string, string];
+  key_stats?: FootystatsKeyStats;
+  match_stats?: FootystatsMatchStats;
+}
 
 export interface FixturePredictions {
   misli_odds?: MisliOdds | null;
@@ -158,12 +268,10 @@ export interface FixturePredictions {
   wincomparator_stats?: WinComparatorStats;
 
   oddslot_link?: string;
-  oddslot_home_chance?: string;
-  oddslot_away_chance?: string;
   oddslot_stats?: OddslotStats;
 
-  footystats_h2h_link?: string;
-  footystats_stats?: FootystatsH2H;
+  footystats_link?: string;
+  footystats_stats?: FootystatsStats;
 
   top_scorers?: TopScorer[];
 }
@@ -207,6 +315,24 @@ export interface TopBottomMatch {
   away_logo?: string;
   home_position?: number;
   away_position?: number;
+}
+
+/**
+ * /api/top-bottom/predictions
+ *
+ * PredictionItem-ın eynisidir, üstəlik hər iki tərəfin cədvəldəki yerini
+ * (home_position / away_position) və cədvəlin ölçüsünü daşıyır. Top/bottom
+ * səhifəsi bu forma görə proqnozlar səhifəsinin sətir komponentini təkrar
+ * istifadə edir — əmsal sütunları və açılan statistika paneli eynidir.
+ */
+export interface TopBottomPrediction extends PredictionItem {
+  home_position: number;
+  away_position: number;
+  /** Cədvəldəki komanda sayı, məs. 20. */
+  league_size: number;
+  league_slug: string;
+  top_n: number;
+  bottom_n: number;
 }
 
 /* ── FootyStats səhifələri (scrapeFootyStats.py) ── */

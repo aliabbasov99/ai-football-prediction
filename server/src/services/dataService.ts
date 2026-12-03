@@ -515,6 +515,137 @@ export async function getPredictions(): Promise<any[]> {
   return result;
 }
 
+/* ------------------------------------------------------------------ *
+ * Top / Bottom predictions
+ * ------------------------------------------------------------------ */
+
+/** league_name -> {lowercased team name: rank}, straight off the standings. */
+async function standingsPositions(): Promise<Map<string, Map<string, number>>> {
+  const byLeague = new Map<string, Map<string, number>>();
+  const rows = await collections.standings
+    .find({}, { projection: { league_name: 1, team: 1, team_name: 1, rank: 1 } })
+    .toArray();
+  for (const row of rows) {
+    const league = row.league_name;
+    const team = row.team || row.team_name;
+    if (!league || !team) continue;
+    const rank = toInt(row.rank, 0);
+    if (rank <= 0) continue;
+    if (!byLeague.has(league)) byLeague.set(league, new Map());
+    byLeague.get(league)!.set(String(team).toLowerCase(), rank);
+  }
+  return byLeague;
+}
+
+/**
+ * Look a fixture's team name up in the standings.
+ *
+ * The scrapers spell clubs differently from the standings table
+ * ("Hull" vs "Hull City AFC"), so an exact match is tried first and a
+ * containment match after. Among the containment candidates the closest one
+ * wins — picking the first hit made "West Ham" resolve to whichever
+ * longer club name happened to come first in the map.
+ */
+function resolvePosition(posMap: Map<string, number>, teamName: string): number | null {
+  if (!teamName) return null;
+  const target = teamName.toLowerCase();
+  const direct = posMap.get(target);
+  if (direct !== undefined) return direct;
+
+  let best: { rank: number; distance: number } | null = null;
+  for (const [dbName, rank] of posMap) {
+    if (!dbName.includes(target) && !target.includes(dbName)) continue;
+    const distance = Math.abs(dbName.length - target.length);
+    if (!best || distance < best.distance) best = { rank, distance };
+  }
+  return best ? best.rank : null;
+}
+
+/**
+ * A single league table has 18-24 rows. Anything larger is a cup or a
+ * multi-group page (the crawl picked up a 101-row "FA Vase" table), and its
+ * "bottom three" is meaningless.
+ */
+const MAX_TABLE_SIZE = 40;
+
+export interface TopBottomPrediction extends Record<string, any> {
+  league_name: string;
+  home_team: string;
+  away_team: string;
+  /** League row of each side, e.g. 2 and 19. */
+  home_position: number;
+  away_position: number;
+  /** How many teams the standings table holds for this league. */
+  league_size: number;
+  league_slug: string;
+  top_n: number;
+  bottom_n: number;
+}
+
+/**
+ * Upcoming fixtures between a league's top-N and bottom-N teams.
+ *
+ * Same shape as getPredictions() plus both sides' league position, so the
+ * top/bottom page reuses the predictions page row component (odds columns +
+ * expandable stats) instead of a second, thinner card.
+ */
+export async function getTopBottomPredictions(
+  topN = 3,
+  bottomN = 3,
+  limit = 200,
+): Promise<TopBottomPrediction[]> {
+  const key = `top_bottom_predictions_${topN}_${bottomN}_${limit}`;
+  const hit = cached<TopBottomPrediction[]>(key);
+  if (hit) return hit;
+
+  const positions = await standingsPositions();
+  if (!positions.size) return [];
+
+  const slugByName: Record<string, string> = { ...NAME_TO_SLUG };
+  for (const c of await collections.leaguesConfig
+    .find({}, { projection: { name: 1, slug: 1 } })
+    .toArray()) {
+    if (c.name && !slugByName[c.name]) slugByName[c.name] = c.slug || c.name;
+  }
+
+  const result: TopBottomPrediction[] = [];
+  for (const item of await getPredictions()) {
+    const league = item.league_name ?? "";
+    const posMap = positions.get(league);
+    if (!posMap) continue;
+
+    const total = posMap.size;
+    // A league this small has no meaningful top/bottom split; a table this
+    // large is a cup, not a league.
+    if (total <= topN + bottomN || total > MAX_TABLE_SIZE) continue;
+
+    const homePos = resolvePosition(posMap, item.home_team ?? "");
+    const awayPos = resolvePosition(posMap, item.away_team ?? "");
+    if (homePos === null || awayPos === null) continue;
+
+    const homeIsTop = homePos <= topN;
+    const awayIsTop = awayPos <= topN;
+    const homeIsBottom = homePos > total - bottomN;
+    const awayIsBottom = awayPos > total - bottomN;
+    if (!((homeIsTop && awayIsBottom) || (homeIsBottom && awayIsTop))) continue;
+
+    result.push({
+      ...item,
+      home_position: homePos,
+      away_position: awayPos,
+      league_size: total,
+      league_slug: slugByName[league] ?? league,
+      top_n: topN,
+      bottom_n: bottomN,
+    } as TopBottomPrediction);
+
+    if (result.length >= limit) break;
+  }
+
+  setCache(key, result);
+  return result;
+}
+
 /** Admin: league list with every discovered link field. */
 export async function getLeagueConfigs(): Promise<any[]> {
   const configs = await collections.leaguesConfig.find({}).toArray();

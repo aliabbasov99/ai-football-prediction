@@ -10,7 +10,8 @@
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
     "crawl:leagues": "tsx src/cli/crawlLeagues.ts",
-    "crawl:seed": "tsx src/cli/crawlLeagues.ts --seed data/leagues.json --apply"
+    "crawl:seed": "tsx src/cli/crawlLeagues.ts --seed data/leagues.json --apply",
+    "repair:ranks": "tsx src/cli/repair_standings_rank.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

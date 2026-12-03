@@ -80,9 +80,15 @@ export async function scrapeGamesAndStandings(options?: {
           $standings("table.full-league-table tbody tr, table.league-table tbody tr, table tbody tr").each(
             (_, row) => {
               const $row = $standings(row);
-              const rankText = $row.find("td.position span, td.pos span, td:first-child").text().trim();
-              const rankNum = Number.parseInt(rankText, 10);
-              if (Number.isNaN(rankNum)) return;
+              // `.find(a, b).text()` joins EVERY match, so a row that has both
+              // `td.position span` and `td:first-child` produced "10" + "10"
+              // and rank was written to Mongo as "1010". Take the first
+              // non-empty candidate instead.
+              const rankNum = ["td.position span", "td.pos span", "td:first-child"]
+                .map((sel) => $row.find(sel).first().text().trim())
+                .find((text) => /^\d{1,2}$/.test(text));
+              if (!rankNum) return;
+              const rankValue = Number.parseInt(rankNum, 10);
 
               const teamLink = $row.find("td.team a, td.team-name a, td:nth-child(2) a");
               const rawTeamName = teamLink.text().trim();
@@ -117,7 +123,7 @@ export async function scrapeGamesAndStandings(options?: {
                     $set: {
                       team: teamName,
                       league_name: leagueName,
-                      rank: String(rankNum),
+                      rank: String(rankValue),
                       played,
                       won,
                       drawn,

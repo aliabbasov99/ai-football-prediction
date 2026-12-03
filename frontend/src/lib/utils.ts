@@ -80,7 +80,36 @@ export function formatDate(value: string | null | undefined): string {
   return DATE_FMT.format(parsed);
 }
 
-/** Formalar üçün: "W", "D", "L" ardıcıllığı. */
-export function splitForm(form: string): string[] {
-  return (form ?? "").split(/[\s,]+/).filter(Boolean);
+/**
+ * Formalar üçün: "W", "D", "L" ardıcıllığı — hər nəticə bir hərf.
+ *
+ * Mənbələr formu üç formada saxlayır və üçü də bazada fərqlidir:
+ *   - `["W","W","D"]`  — cədvəl scraper'i (standings.last_games)
+ *   - `"W D L"`       — boşluqla ayrılmış
+ *   - `"WWWWW"`       — FootyStats bitişik yazır
+ *
+ * Əvvəl yalnız boşluqla bölünürdü: "WWWWW" bir token qalırdı, `W`-yə bərabər
+ * olmadığı üçün qırmızı nişan kimi göstərilirdi.
+ */
+export function splitForm(form: string | string[] | null | undefined): string[] {
+  if (!form) return [];
+  const tokens = Array.isArray(form) ? form : String(form).split(/[\s,|-]+/);
+
+  const out: string[] = [];
+  for (const token of tokens) {
+    const text = String(token).trim().toUpperCase();
+    if (!text) continue;
+    // Bitişik ardıcıllıq: "WWWWW" -> W W W W W
+    if (/^[WDL]+$/.test(text)) {
+      out.push(...text.split(""));
+      continue;
+    }
+    // Nəticə sözü: "Win" / "Draw" / "Loss"
+    if (/^(WIN|DRAW|LOSS)$/.test(text)) {
+      out.push(text[0]);
+      continue;
+    }
+    if (/^[WDL]$/.test(text)) out.push(text);
+  }
+  return out;
 }

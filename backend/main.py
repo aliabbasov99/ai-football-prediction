@@ -235,6 +235,16 @@ async def get_top_bottom_matches(limit: int = 100):
     return await data_service.get_top_bottom_matches(limit)
 
 
+@app.get("/api/top-bottom/predictions")
+async def get_top_bottom_predictions(top_n: int = 3, bottom_n: int = 3, limit: int = 200):
+    """Proqnoz formatinda top/bottom matclari.
+
+    /api/predictions ile eyni formadir, ustunde her iki terafin ligada
+    nececi yerde durdugu (home_position / away_position) elave olunur.
+    """
+    return await data_service.get_top_bottom_predictions(top_n, bottom_n, limit)
+
+
 @app.get("/api/teams/{team_id}", response_model=TeamXGStats)
 async def get_team(team_id: str):
     team = await data_service.get_team_stats(team_id)

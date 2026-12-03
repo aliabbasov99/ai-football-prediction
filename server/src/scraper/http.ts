@@ -88,11 +88,25 @@ export interface FetchResult {
 
 const lastRequestAt = new Map<string, number>();
 
+/**
+ * Hosts that answered "too many requests" and how long to stay off them.
+ *
+ * FootyStats in particular starts answering 429 after a burst of requests. The
+ * configured per-host delay alone does not stop that, so a 429 sets a penalty
+ * that every later request to the same host waits out, not just the one that
+ * triggered it.
+ */
+const hostPenaltyUntil = new Map<string, number>();
+
 async function waitForHost(host: string): Promise<void> {
   const delay = config.crawl.hostDelayMs;
-  if (delay <= 0) return;
+  const penaltyUntil = hostPenaltyUntil.get(host) ?? 0;
+  const penalty = penaltyUntil - Date.now();
+  if (penalty <= 0) hostPenaltyUntil.delete(host);
+  if (delay <= 0 && penalty <= 0) return;
+
   const previous = lastRequestAt.get(host) ?? 0;
-  const wait = previous + delay - Date.now();
+  const wait = Math.max(previous + delay - Date.now(), penalty);
   if (wait > 0) await sleep(wait);
   lastRequestAt.set(host, Date.now());
 }
@@ -396,6 +410,20 @@ export async function fetchPage(url: string, options: FetchOptions = {}): Promis
 
       if (res.status >= 500) {
         lastError = `HTTP ${res.status}`;
+        continue;
+      }
+
+      /* 429 is the one non-5xx worth retrying: it is the site asking for less
+       * traffic rather than refusing outright, and the wait it asks for is
+       * usually short. `Retry-After` is authoritative when the site sends it. */
+      if (res.status === 429) {
+        const header = Number(res.headers.get("retry-after"));
+        const waitMs =
+          Number.isFinite(header) && header > 0
+            ? Math.min(header * 1000, 30_000)
+            : Math.min(2000 * 2 ** attempt, 20_000);
+        hostPenaltyUntil.set(host, Date.now() + waitMs);
+        lastError = "HTTP 429";
         continue;
       }
 

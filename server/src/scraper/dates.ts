@@ -203,3 +203,47 @@ export function parseTimeAndDayMonth(time: string, dayMonth: string): DateParts 
 
   return best ? fromUtc(best) : undefined;
 }
+
+/**
+ * FootyStats publishes kickoff as `27th September at 07:45pm` - an ordinal day,
+ * a spelled-out month and a 12-hour clock, again with no year. The day and the
+ * time are pulled apart first, then the year is chosen the same way as in
+ * `parseTimeAndDayMonth`: whichever lands closest to today.
+ */
+export function parseTimeAndNamedDate(text: string): DateParts | undefined {
+  const clean = text.replace(/\s+/g, " ").trim();
+
+  const dateM = /(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})/.exec(clean);
+  if (!dateM) return undefined;
+
+  const month = MONTH_LOOKUP.get(dateM[2].toLowerCase());
+  if (month === undefined) return undefined;
+  const day = Number(dateM[1]);
+  if (day < 1 || day > 31) return undefined;
+
+  // "07:45pm" / "7:45 PM" / "07:45"; a missing meridiem means the site gave 24h.
+  const timeM = /(\d{1,2}):(\d{2})\s*(am|pm)?/i.exec(clean);
+  if (!timeM) return undefined;
+
+  let hour = Number(timeM[1]);
+  const minute = Number(timeM[2]);
+  const meridiem = timeM[3]?.toLowerCase();
+  if (meridiem === "pm" && hour < 12) hour += 12;
+  if (meridiem === "am" && hour === 12) hour = 0;
+  if (hour > 23 || minute > 59) return undefined;
+
+  const now = Date.now();
+  let best: Date | undefined;
+  let bestDistance = Number.POSITIVE_INFINITY;
+  for (let year = new Date(now).getUTCFullYear() - 1; year <= new Date(now).getUTCFullYear() + 1; year += 1) {
+    const candidate = new Date(Date.UTC(year, month, day, hour, minute, 0, 0));
+    if (Number.isNaN(candidate.getTime())) continue;
+    const distance = Math.abs(candidate.getTime() - now);
+    if (distance < bestDistance) {
+      bestDistance = distance;
+      best = candidate;
+    }
+  }
+
+  return best ? fromUtc(best) : undefined;
+}

@@ -11,6 +11,7 @@ import {
   getTeamsForLeague,
   getTeamsStats,
   getTopBottomMatches,
+  getTopBottomPredictions,
   getTopBottomTeams,
   clearCache,
 } from "../services/dataService";
@@ -44,6 +45,22 @@ publicRouter.get("/top-bottom/teams", async (_req: Request, res: Response) => {
 publicRouter.get("/top-bottom/matches", async (req: Request, res: Response) => {
   const limit = Number.parseInt(String(req.query.limit ?? "100"), 10);
   res.json(await getTopBottomMatches(Number.isFinite(limit) ? limit : 100));
+});
+
+/**
+ * Proqnoz formatinda top/bottom matclari.
+ *
+ * /api/predictions ile eyni formadir, ustunde her iki terafin ligue nececi
+ * yerde durdugu elave olunur.
+ */
+publicRouter.get("/top-bottom/predictions", async (req: Request, res: Response) => {
+  const num = (key: string, fallback: number) => {
+    const parsed = Number.parseInt(String(req.query[key] ?? ""), 10);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+  };
+  res.json(
+    await getTopBottomPredictions(num("top_n", 3), num("bottom_n", 3), num("limit", 200)),
+  );
 });
 
 publicRouter.get("/footystats/pages", async (_req: Request, res: Response) => {

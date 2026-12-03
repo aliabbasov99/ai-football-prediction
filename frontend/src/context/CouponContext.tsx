@@ -16,6 +16,8 @@ interface CouponContextValue {
   items: CouponSelection[];
   stake: number;
   isOpen: boolean;
+  /** İlk klikdə kupon paneli açılmıb — bir dəfə açılması üçün */
+  firstOpen: boolean;
   /** eyni açar varsa mövcudu silir, yoxdursa əlavə edir */
   toggle: (item: CouponSelection) => void;
   remove: (key: string) => void;
@@ -110,6 +112,8 @@ export function CouponProvider({ children }: { children: ReactNode }) {
     stakeStore.getServerSnapshot,
   );
   const [isOpen, setIsOpen] = useState(false);
+  /** İlk klikdə kupon paneli bir dəfə açılsın — sonrakı kliklərdə açılmasın */
+  const [firstOpen, setFirstOpen] = useState(true);
 
   const setStake = useCallback((value: number) => {
     stakeStore.set(Number.isFinite(value) ? value : 10);
@@ -119,12 +123,20 @@ export function CouponProvider({ children }: { children: ReactNode }) {
     const prev = itemsStore.getSnapshot();
     const exists = prev.some((i) => i.key === item.key);
     if (exists) {
+      // Eyni seçimə klik — sil
       itemsStore.set(prev.filter((i) => i.key !== item.key));
-    } else if (prev.length < MAX_COUPON_ITEMS) {
-      itemsStore.set([...prev, item]);
+    } else {
+      // Hər matçdan yalnız bir seçim — eyni matçdan əvvəlki seçimi əvəz et
+      const withoutSameMatch = prev.filter((i) => i.matchKey !== item.matchKey);
+      const next = [...withoutSameMatch, item].slice(-MAX_COUPON_ITEMS);
+      itemsStore.set(next);
     }
-    setIsOpen(true);
-  }, []);
+    // Yalnız ilk klikdə kupon paneli açılsın
+    if (firstOpen) {
+      setIsOpen(true);
+      setFirstOpen(false);
+    }
+  }, [firstOpen]);
 
   const remove = useCallback((key: string) => {
     itemsStore.set(itemsStore.getSnapshot().filter((i) => i.key !== key));
@@ -142,6 +154,7 @@ export function CouponProvider({ children }: { children: ReactNode }) {
       items,
       stake,
       isOpen,
+      firstOpen,
       toggle,
       remove,
       clear,
@@ -150,7 +163,7 @@ export function CouponProvider({ children }: { children: ReactNode }) {
       open: () => setIsOpen(true),
       close: () => setIsOpen(false),
     }),
-    [items, stake, isOpen, toggle, remove, clear, has, setStake],
+    [items, stake, isOpen, firstOpen, toggle, remove, clear, has, setStake],
   );
 
   return <CouponContext.Provider value={value}>{children}</CouponContext.Provider>;

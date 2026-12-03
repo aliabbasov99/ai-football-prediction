@@ -2,6 +2,16 @@ import { TeamLogo } from "./TeamLogo";
 import type { Last5Game } from "@/types/football";
 import { cn } from "@/lib/utils";
 
+/** "2-1" → [2, 1]; "1-1" → [1, 1]; boş/yararsız → null */
+function parseScore(score: string | null | undefined): [number, number] | null {
+  if (!score) return null;
+  const parts = score.split("-");
+  if (parts.length !== 2) return null;
+  const a = Number(parts[0]);
+  const b = Number(parts[1]);
+  return Number.isFinite(a) && Number.isFinite(b) ? [a, b] : null;
+}
+
 /** İki komandanın son 5 oyununun müqayisəsi. */
 export function FormComparison({
   homeTeam,
@@ -17,22 +27,23 @@ export function FormComparison({
   if (homeLast5.length === 0 && awayLast5.length === 0) return null;
 
   const row = (games: Last5Game[], align: "left" | "right") => (
-    <div className={cn("flex gap-1", align === "right" && "flex-row-reverse")}>
+    <div className={cn("flex gap-1.5", align === "right" && "flex-row-reverse")}>
       {games.slice(0, 5).map((g, i) => {
-        const won = g.score ? Number(g.score.split("-")[0]) > Number(g.score.split("-")[1]) : false;
-        const drew = g.score ? g.score.split("-")[0] === g.score.split("-")[1] : false;
-        const tone = !g.score
-          ? "bg-surface-3 text-ink-faint"
+        const score = parseScore(g.score);
+        const won = score ? score[0] > score[1] : false;
+        const drew = score ? score[0] === score[1] : false;
+        const tone = !score
+          ? "border border-line bg-surface-2 text-ink-faint"
           : won
-            ? "bg-success/20 text-success"
+            ? "border border-success/30 bg-success/15 text-success"
             : drew
-              ? "bg-warn/20 text-warn"
-              : "bg-danger/20 text-danger";
+              ? "border border-warn/30 bg-warn/15 text-warn"
+              : "border border-danger/30 bg-danger/15 text-danger";
         return (
           <span
             key={i}
             title={`${g.home_away === "H" ? "Ev" : "Sahədən"} ${g.opponent} ${g.score ?? ""}`}
-            className={cn("grid h-5 w-5 place-items-center rounded text-[10px] font-semibold", tone)}
+            className={cn("grid h-6 w-6 place-items-center rounded text-[10px] font-bold", tone)}
           >
             {g.home_away}
           </span>
