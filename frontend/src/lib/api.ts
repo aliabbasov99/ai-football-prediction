@@ -19,6 +19,7 @@ import type {
   ScrapeToggles,
   TeamXGStats,
   TopBottomMatch,
+  TopBottomPrediction,
   TopBottomTeams,
 } from "@/types/football";
 
@@ -89,6 +90,22 @@ export const api = {
 
   topBottomMatches: (limit = 100) =>
     request<TopBottomMatch[]>(`/top-bottom/matches?limit=${limit}`),
+
+  /**
+   * Proqnoz formatında top/bottom matçları.
+   *
+   * `predictions()` ilə eyni sətirləri, üstəlik hər iki tərəfin ligdəki
+   * yerini qaytarır — ona görə Top/Bottom səhifəsi proqnozlar səhifəsinin
+   * eyni sətir komponentini istifadə edə bilir (əmsallar + statistika).
+   */
+  topBottomPredictions: (options: { topN?: number; bottomN?: number; limit?: number } = {}) => {
+    const params = new URLSearchParams();
+    if (options.topN) params.set("top_n", String(options.topN));
+    if (options.bottomN) params.set("bottom_n", String(options.bottomN));
+    if (options.limit) params.set("limit", String(options.limit));
+    const query = params.toString();
+    return request<TopBottomPrediction[]>(`/top-bottom/predictions${query ? `?${query}` : ""}`);
+  },
 
   footystatsPages: () => request<FootyStatsPageIndexItem[]>("/footystats/pages"),
 

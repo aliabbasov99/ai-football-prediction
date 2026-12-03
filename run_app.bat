@@ -19,14 +19,19 @@ if /i "!MONGO_STATE!"=="RUNNING" (
 )
 
 rem ── 2. Backend ──────────────────────────────────────────────
-echo [2/3] FastAPI backend basladilir  (http://localhost:7999)...
-if not exist "backend\venv\Scripts\python.exe" (
-    echo      XATA: backend\venv yoxdur. Yuradis:
-    echo             python -m venv backend\venv
-    echo             backend\venv\Scripts\pip install -r backend\requirements.txt
+echo [2/3] Express backend basladilir  (http://localhost:7999)...
+if not exist "server\node_modules" (
+    echo      node_modules yoxdur. `npm install` calisdirilir...
+    pushd server
+    call npm.cmd install
+    popd
+)
+if not exist "server\.env" (
+    echo      XATA: server\.env yoxdur. Yuradis:
+    echo             copy server\.env.example server\.env
     goto :fail
 )
-start "AI Football Backend" cmd /k "cd /d "%~dp0backend" && venv\Scripts\python.exe main.py"
+start "AI Football Backend" cmd /k "cd /d "%~dp0server" && npm.cmd run dev"
 
 rem ── Gogun uzerinde saglamlik yoxlamasi ──────────────────────
 timeout /t 6 /nobreak >nul
@@ -48,11 +53,11 @@ echo.
 echo ------------------------------------------
 echo  Frontend : http://localhost:3000     ^<-- BU LINKI AC
 echo  Backend  : http://localhost:7999
-echo  API docs : http://localhost:7999/docs
 echo ------------------------------------------
 echo.
-echo  NOT: Selenium vizual rejimdadir - scraping zamaninda
-echo  Chrome pencereleri acila bilər, qapatmayin.
+echo  NOT: scraping zamaninda Chrome pencereleri acilmir - butun
+echo  crawler-lar Express-in icinde, wreq-js TLS fingerprint ile
+echo  isleyir.
 echo.
 echo  Bu pəncərəni ba��a bilərsiniz, serverlər öz pəncərələrində çalışmaqda davam edir.
 echo.

@@ -1,0 +1,49 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "src/index.ts",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "node_modules/@wreq-js/binding-linux-x64-gnu/**",
+          "node_modules/@wreq-js/binding-linux-x64-musl/**"
+        ]
+      }
+    },
+    {
+      "src": "api/cron.ts",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "node_modules/@wreq-js/binding-linux-x64-gnu/**",
+          "node_modules/@wreq-js/binding-linux-x64-musl/**"
+        ]
+      }
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron",
+      "schedule": "0 */12 * * *"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/cron",
+      "destination": "/api/cron.ts"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/src/index.ts"
+    }
+  ],
+  "functions": {
+    "src/index.ts": {
+      "maxDuration": 300
+    },
+    "api/cron.ts": {
+      "maxDuration": 300
+    }
+  }
+}

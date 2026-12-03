@@ -10,17 +10,11 @@ export function PredictionsBox({ item }: { item: PredictionItem }) {
 
   if (p.wincomparator_stats) {
     const wc = p.wincomparator_stats;
-    if (wc["1x2"]?.prediction) {
+    if (wc.prediction) {
+      const label = wc.prediction === "1" ? "1" : wc.prediction === "2" ? "2" : "X";
       rows.push({
         source: "WinComparator",
-        text: `${wc["1x2"].prediction}${wc["1x2"].probability ? ` (${wc["1x2"].probability})` : ""}`,
-        href: p.wincomparator_link,
-      });
-    }
-    if (wc.under_over?.line) {
-      rows.push({
-        source: "WinComparator",
-        text: `${wc.under_over.type === "over" ? "Over" : "Under"} ${wc.under_over.line.replace(/^[+-]/, "")} @ ${wc.under_over.odds ?? "?"}`,
+        text: `${label}${wc.probability !== undefined ? ` (${wc.probability}%)` : ""}`,
         href: p.wincomparator_link,
       });
     }
@@ -33,16 +27,31 @@ export function PredictionsBox({ item }: { item: PredictionItem }) {
       href: p.sportsgambler_link,
     });
   }
+  if (p.sportsgambler_stats?.tip) {
+    rows.push({
+      source: "SportsGambler",
+      text: p.sportsgambler_stats.tip,
+      href: p.sportsgambler_link,
+    });
+  }
   if (p.sportsgambler_stats?.correct_score) {
     rows.push({
       source: "SportsGambler",
-      text: `Top heç nə: ${p.sportsgambler_stats.correct_score}`,
+      text: `Dəqiq hesab: ${p.sportsgambler_stats.correct_score}`,
       href: p.sportsgambler_link,
     });
   }
 
-  if (p.betimate_score) {
-    rows.push({ source: "Betimate", text: `Proqnoz: ${p.betimate_score}` });
+  if (p.footystats_stats?.market) {
+    rows.push({
+      source: "FootyStats",
+      text: `${p.footystats_stats.market} @ ${p.footystats_stats.odds ?? "—"}`,
+      href: p.footystats_link,
+    });
+  }
+
+  if (p.betimate_stats?.prediction) {
+    rows.push({ source: "Betimate", text: p.betimate_stats.prediction });
   }
 
   if (rows.length === 0) return null;

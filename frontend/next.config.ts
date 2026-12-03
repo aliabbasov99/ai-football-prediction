@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "upload.wikimedia.org" },
       { protocol: "https", hostname: "r2.thesportsdb.com" },
       { protocol: "https", hostname: "crests.football-data.org" },
+      { protocol: "https", hostname: "cdn.footystats.org" },
       { protocol: "http", hostname: "localhost" },
       { protocol: "http", hostname: "127.0.0.1" },
     ],

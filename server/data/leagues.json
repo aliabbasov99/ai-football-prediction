@@ -1,0 +1,1787 @@
+{
+  "generated_by": "server/src/cli/crawlLeagues.ts",
+  "generated_at": "2026-09-26T19:44:43.340Z",
+  "db": "football_prediction",
+  "leagues": [
+    {
+      "name": "Premier League",
+      "slug": "premier-league",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/premier-league",
+        "misli_link": "https://www.misli.az/idman-novleri/futbol",
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/premier-league-predictions/"
+      },
+      "teams": [
+        {
+          "name": "Manchester City FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-manchester-city-fc.png"
+        },
+        {
+          "name": "Arsenal FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-arsenal-fc.png"
+        },
+        {
+          "name": "Brighton & Hove Albion FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-brighton-hove-albion-fc.png"
+        },
+        {
+          "name": "Brentford FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-brentford-fc.png"
+        },
+        {
+          "name": "Leeds United FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-leeds-united-fc.png"
+        },
+        {
+          "name": "Everton FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-everton-fc.png"
+        },
+        {
+          "name": "Liverpool FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-liverpool-fc.png"
+        },
+        {
+          "name": "Hull City AFC",
+          "logo": "https://cdn.footystats.org/img/teams/england-hull-city-afc.png"
+        },
+        {
+          "name": "Newcastle United FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-newcastle-united-fc.png"
+        },
+        {
+          "name": "Chelsea FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-chelsea-fc.png"
+        },
+        {
+          "name": "Ipswich Town FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-ipswich-town-fc.png"
+        },
+        {
+          "name": "Manchester United FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-manchester-united-fc.png"
+        },
+        {
+          "name": "Nottingham Forest FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-nottingham-forest-fc.png"
+        },
+        {
+          "name": "Sunderland AFC",
+          "logo": "https://cdn.footystats.org/img/teams/england-sunderland-afc.png"
+        },
+        {
+          "name": "Aston Villa FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-aston-villa-fc.png"
+        },
+        {
+          "name": "Crystal Palace FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-crystal-palace-fc.png"
+        },
+        {
+          "name": "AFC Bournemouth",
+          "logo": "https://cdn.footystats.org/img/teams/england-afc-bournemouth.png"
+        },
+        {
+          "name": "Coventry City FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-coventry-city-fc.png"
+        },
+        {
+          "name": "Fulham FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-fulham-fc.png"
+        },
+        {
+          "name": "Tottenham Hotspur FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-tottenham-hotspur-fc.png"
+        }
+      ],
+      "aliases": [
+        "afcbournemouth",
+        "arsenal",
+        "astonvilla",
+        "brentford",
+        "brightonhovealbion",
+        "chelsea",
+        "coventrycity",
+        "crystalpalace",
+        "everton",
+        "fulham",
+        "hullcitya",
+        "ipswichtown",
+        "leedsunited",
+        "liverpool",
+        "manchestercity",
+        "manchesterunited",
+        "newcastleunited",
+        "nottinghamforest",
+        "sunderlanda",
+        "tottenhamhotspur"
+      ],
+      "sources": [
+        "footystats",
+        "misli",
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Championship",
+      "slug": "championship",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/championship",
+        "misli_link": "https://www.misli.az/idman-novleri/futbol",
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/championship-predictions/"
+      },
+      "teams": [
+        {
+          "name": "Swansea City AFC",
+          "logo": "https://cdn.footystats.org/img/teams/wales-swansea-city-afc.png"
+        },
+        {
+          "name": "West Ham United FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-west-ham-united-fc.png"
+        },
+        {
+          "name": "Middlesbrough FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-middlesbrough-fc.png"
+        },
+        {
+          "name": "Southampton FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-southampton-fc.png"
+        },
+        {
+          "name": "Wolverhampton Wanderers FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-wolverhampton-wanderers-fc.png"
+        },
+        {
+          "name": "West Bromwich Albion FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-west-bromwich-albion-fc.png"
+        },
+        {
+          "name": "Queens Park Rangers FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-queens-park-rangers-fc.png"
+        },
+        {
+          "name": "Stoke City FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-stoke-city-fc.png"
+        },
+        {
+          "name": "Bristol City FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-bristol-city-fc.png"
+        },
+        {
+          "name": "Charlton Athletic FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-charlton-athletic-fc.png"
+        },
+        {
+          "name": "Birmingham City FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-birmingham-city-fc.png"
+        },
+        {
+          "name": "Millwall FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-millwall-fc.png"
+        },
+        {
+          "name": "Lincoln City FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-lincoln-city-fc.png"
+        },
+        {
+          "name": "Wrexham FC",
+          "logo": "https://cdn.footystats.org/img/teams/wales-wrexham-fc.png"
+        },
+        {
+          "name": "Bolton Wanderers FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-bolton-wanderers-fc.png"
+        },
+        {
+          "name": "Blackburn Rovers FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-blackburn-rovers-fc.png"
+        },
+        {
+          "name": "Norwich City FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-norwich-city-fc.png"
+        },
+        {
+          "name": "Sheffield United FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-sheffield-united-fc.png"
+        },
+        {
+          "name": "Portsmouth FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-portsmouth-fc.png"
+        },
+        {
+          "name": "Watford FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-watford-fc.png"
+        },
+        {
+          "name": "Cardiff City FC",
+          "logo": "https://cdn.footystats.org/img/teams/wales-cardiff-city-fc.png"
+        },
+        {
+          "name": "Derby County FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-derby-county-fc.png"
+        },
+        {
+          "name": "Preston North End FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-preston-north-end-fc.png"
+        },
+        {
+          "name": "Burnley FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-burnley-fc.png"
+        }
+      ],
+      "aliases": [
+        "birminghamcity",
+        "blackburnrovers",
+        "boltonwanderers",
+        "bristolcity",
+        "burnley",
+        "cardiffcity",
+        "charltonathletic",
+        "derbycounty",
+        "lincolncity",
+        "middlesbrough",
+        "millwall",
+        "norwichcity",
+        "portsmouth",
+        "prestonnorthend",
+        "queensparkrangers",
+        "sheffieldunited",
+        "southampton",
+        "stokecity",
+        "swanseacitya",
+        "watford",
+        "westbromwichalbion",
+        "westhamunited",
+        "wolverhamptonwanderers",
+        "wrexham"
+      ],
+      "sources": [
+        "footystats",
+        "misli",
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "League One",
+      "slug": "efl-league-one",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/efl-league-one",
+        "oddslot_link": "England: League One",
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/league-one-predictions/"
+      },
+      "teams": [
+        {
+          "name": "Bradford City AFC",
+          "logo": "https://cdn.footystats.org/img/teams/england-bradford-city-afc.png"
+        },
+        {
+          "name": "Sheffield Wednesday FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-sheffield-wednesday-fc.png"
+        },
+        {
+          "name": "Stockport County FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-stockport-county-fc.png"
+        },
+        {
+          "name": "Plymouth Argyle FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-plymouth-argyle-fc.png"
+        },
+        {
+          "name": "Cambridge United FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-cambridge-united-fc.png"
+        },
+        {
+          "name": "Huddersfield Town FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-huddersfield-town-fc.png"
+        },
+        {
+          "name": "Burton Albion FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-burton-albion-fc.png"
+        },
+        {
+          "name": "AFC Wimbledon",
+          "logo": "https://cdn.footystats.org/img/teams/england-afc-wimbledon.png"
+        },
+        {
+          "name": "Reading FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-reading-fc.png"
+        },
+        {
+          "name": "Oxford United FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-oxford-united-fc.png"
+        },
+        {
+          "name": "Leyton Orient FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-leyton-orient-fc.png"
+        },
+        {
+          "name": "Wycombe Wanderers FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-wycombe-wanderers-fc.png"
+        },
+        {
+          "name": "Stevenage FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-stevenage-fc.png"
+        },
+        {
+          "name": "Leicester City FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-leicester-city-fc.png"
+        },
+        {
+          "name": "Blackpool FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-blackpool-fc.png"
+        },
+        {
+          "name": "Luton Town FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-luton-town-fc.png"
+        },
+        {
+          "name": "Mansfield Town FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-mansfield-town-fc.png"
+        },
+        {
+          "name": "Barnsley FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-barnsley-fc.png"
+        },
+        {
+          "name": "Bromley FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-bromley-fc.png"
+        },
+        {
+          "name": "Notts County FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-notts-county-fc.png"
+        },
+        {
+          "name": "Doncaster Rovers FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-doncaster-rovers-fc.png"
+        },
+        {
+          "name": "Milton Keynes Dons FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-milton-keynes-dons-fc.png"
+        },
+        {
+          "name": "Peterborough United FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-peterborough-united-fc.png"
+        },
+        {
+          "name": "Wigan Athletic FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-wigan-athletic-fc.png"
+        }
+      ],
+      "aliases": [
+        "afcwimbledon",
+        "barnsley",
+        "blackpool",
+        "bradfordcitya",
+        "bromley",
+        "burtonalbion",
+        "cambridgeunited",
+        "doncasterrovers",
+        "huddersfieldtown",
+        "leicestercity",
+        "leytonorient",
+        "lutontown",
+        "mansfieldtown",
+        "miltonkeynesdons",
+        "nottscounty",
+        "oxfordunited",
+        "peterboroughunited",
+        "plymouthargyle",
+        "reading",
+        "sheffieldwednesday",
+        "stevenage",
+        "stockportcounty",
+        "wiganathletic",
+        "wycombewanderers"
+      ],
+      "sources": [
+        "footystats",
+        "oddslot",
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "League Two",
+      "slug": "efl-league-two",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/efl-league-two",
+        "oddslot_link": "England: League Two",
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/league-two-predictions/"
+      },
+      "teams": [
+        {
+          "name": "Barnet FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-barnet-fc.png"
+        },
+        {
+          "name": "Cheltenham Town FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-cheltenham-town-fc.png"
+        },
+        {
+          "name": "Bristol Rovers FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-bristol-rovers-fc.png"
+        },
+        {
+          "name": "Walsall FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-walsall-fc.png"
+        },
+        {
+          "name": "York City FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-york-city-fc.png"
+        },
+        {
+          "name": "Grimsby Town FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-grimsby-town-fc.png"
+        },
+        {
+          "name": "Salford City FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-salford-city-fc.png"
+        },
+        {
+          "name": "Crewe Alexandra FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-crewe-alexandra-fc.png"
+        },
+        {
+          "name": "Gillingham FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-gillingham-fc.png"
+        },
+        {
+          "name": "Tranmere Rovers FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-tranmere-rovers-fc.png"
+        },
+        {
+          "name": "Chesterfield FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-chesterfield-fc.png"
+        },
+        {
+          "name": "Swindon Town FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-swindon-town-fc.png"
+        },
+        {
+          "name": "Fleetwood Town FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-fleetwood-town-fc.png"
+        },
+        {
+          "name": "Rotherham United FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-rotherham-united-fc.png"
+        },
+        {
+          "name": "Rochdale AFC",
+          "logo": "https://cdn.footystats.org/img/teams/england-rochdale-afc.png"
+        },
+        {
+          "name": "Colchester United FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-colchester-united-fc.png"
+        },
+        {
+          "name": "Newport County AFC",
+          "logo": "https://cdn.footystats.org/img/teams/wales-newport-county-afc.png"
+        },
+        {
+          "name": "Shrewsbury Town FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-shrewsbury-town-fc.png"
+        },
+        {
+          "name": "Accrington Stanley FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-accrington-stanley-fc.png"
+        },
+        {
+          "name": "Oldham Athletic AFC",
+          "logo": "https://cdn.footystats.org/img/teams/england-oldham-athletic-afc.png"
+        },
+        {
+          "name": "Exeter City FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-exeter-city-fc.png"
+        },
+        {
+          "name": "Northampton Town FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-northampton-town-fc.png"
+        },
+        {
+          "name": "Port Vale FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-port-vale-fc.png"
+        },
+        {
+          "name": "Crawley Town FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-crawley-town-fc.png"
+        }
+      ],
+      "aliases": [
+        "accringtonstanley",
+        "barnet",
+        "bristolrovers",
+        "cheltenhamtown",
+        "chesterfield",
+        "colchesterunited",
+        "crawleytown",
+        "crewealexandra",
+        "exetercity",
+        "fleetwoodtown",
+        "gillingham",
+        "grimsbytown",
+        "newportcountya",
+        "northamptontown",
+        "oldhamathletica",
+        "portvale",
+        "rochdalea",
+        "rotherhamunited",
+        "salfordcity",
+        "shrewsburytown",
+        "swindontown",
+        "tranmererovers",
+        "walsall",
+        "yorkcity"
+      ],
+      "sources": [
+        "footystats",
+        "oddslot",
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Premier League Summer Series",
+      "slug": "premier-league-summer-series",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/premier-league-summer-series"
+      },
+      "teams": [
+        {
+          "name": "Manchester United FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-manchester-united-fc.png"
+        },
+        {
+          "name": "West Ham United FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-west-ham-united-fc.png"
+        },
+        {
+          "name": "AFC Bournemouth",
+          "logo": "https://cdn.footystats.org/img/teams/england-afc-bournemouth.png"
+        },
+        {
+          "name": "Everton FC",
+          "logo": "https://cdn.footystats.org/img/teams/england-everton-fc.png"
+        }
+      ],
+      "aliases": [
+        "afcbournemouth",
+        "everton",
+        "manchesterunited",
+        "westhamunited"
+      ],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "EFL League One",
+      "slug": "efl-league-one",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/efl-league-one"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "EFL League Two",
+      "slug": "efl-league-two",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/efl-league-two"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "National League",
+      "slug": "national-league",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/national-league"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "National League North and South",
+      "slug": "national-league-north-and-south",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/national-league-north-and-south"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "National League South",
+      "slug": "national-league-south",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/national-league-south"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "National League North",
+      "slug": "national-league-north",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/national-league-north"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Central League",
+      "slug": "central-league",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/central-league"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "FA Vase",
+      "slug": "fa-vase",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/fa-vase"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Non League Premier Divisions",
+      "slug": "non-league-premier-divisions",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/non-league-premier-divisions"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Isthmian Premier Division",
+      "slug": "isthmian-premier-division",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/isthmian-premier-division"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Northern Premier League",
+      "slug": "northern-premier-league",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/northern-premier-league"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Southern League Premier Central",
+      "slug": "southern-league-premier-central",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/southern-league-premier-central"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Southern League Premier South",
+      "slug": "southern-league-premier-south",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/southern-league-premier-south"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Counties Leagues Essex Senior League",
+      "slug": "counties-leagues-essex-senior-league",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/counties-leagues-essex-senior-league"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Counties Leagues Combined Counties Premier North",
+      "slug": "counties-leagues-combined-counties-premier-north",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/counties-leagues-combined-counties-premier-north"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Counties Leagues Combined Counties Premier South",
+      "slug": "counties-leagues-combined-counties-premier-south",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/counties-leagues-combined-counties-premier-south"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Counties Leagues Eastern Counties League",
+      "slug": "counties-leagues-eastern-counties-league",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/counties-leagues-eastern-counties-league"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Counties Leagues Midland League Premier",
+      "slug": "counties-leagues-midland-league-premier",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/counties-leagues-midland-league-premier"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Counties Leagues Northern Counties East",
+      "slug": "counties-leagues-northern-counties-east",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/counties-leagues-northern-counties-east"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Counties Leagues Northern League One",
+      "slug": "counties-leagues-northern-league-one",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/counties-leagues-northern-league-one"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Counties Leagues North West Counties League",
+      "slug": "counties-leagues-north-west-counties-league",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/counties-leagues-north-west-counties-league"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Counties Leagues Southern Combination League Premier",
+      "slug": "counties-leagues-southern-combination-league-premier",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/counties-leagues-southern-combination-league-premier"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Counties Leagues United Counties League Premier North",
+      "slug": "counties-leagues-united-counties-league-premier-north",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/counties-leagues-united-counties-league-premier-north"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Counties Leagues United Counties League Premier South",
+      "slug": "counties-leagues-united-counties-league-premier-south",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/counties-leagues-united-counties-league-premier-south"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Isthmian League Division One North",
+      "slug": "isthmian-league-division-one-north",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/isthmian-league-division-one-north"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Isthmian League Division One South",
+      "slug": "isthmian-league-division-one-south",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/isthmian-league-division-one-south"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Isthmian League South East Division",
+      "slug": "isthmian-league-south-east-division",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/isthmian-league-south-east-division"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Isthmian League South Central Division",
+      "slug": "isthmian-league-south-central-division",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/isthmian-league-south-central-division"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Southern League Division One Central",
+      "slug": "southern-league-division-one-central",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/southern-league-division-one-central"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Northern North Division One",
+      "slug": "northern-north-division-one",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/northern-north-division-one"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Northern South Division One",
+      "slug": "northern-south-division-one",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/northern-south-division-one"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Southern South and West Division One",
+      "slug": "southern-south-and-west-division-one",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/southern-south-and-west-division-one"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Northern East Division One",
+      "slug": "northern-east-division-one",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/northern-east-division-one"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Northern Midlands Division One",
+      "slug": "northern-midlands-division-one",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/northern-midlands-division-one"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Northern West Division One",
+      "slug": "northern-west-division-one",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/northern-west-division-one"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Southern South Division One",
+      "slug": "southern-south-division-one",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/southern-south-division-one"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "Professional Development League",
+      "slug": "professional-development-league",
+      "country": "England",
+      "links": {
+        "footystats_link": "england/professional-development-league"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "footystats"
+      ]
+    },
+    {
+      "name": "La Liga Predictions",
+      "slug": "la-liga",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/la-liga-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Serie A Predictions",
+      "slug": "serie-a",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/serie-a-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Bundesliga Predictions",
+      "slug": "bundesliga",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/bundesliga-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Ligue 1 Predictions",
+      "slug": "ligue-1",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/ligue-1-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "MLS Predictions",
+      "slug": "mls",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/mls-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Champions League Predictions",
+      "slug": "uefa-champions-league",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/uefa-champions-league-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Europa League Predictions",
+      "slug": "europa-league",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/europa-league-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Euro 2028 Predictions",
+      "slug": "european-championship",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/european-championship-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Copa America Predictions",
+      "slug": "copa-america",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/copa-america-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "AFC Champions League Predictions",
+      "slug": "afc-champions-league",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/afc-champions-league-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Argentina Primera Division Predictions",
+      "slug": "argentine-primera-division",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/argentine-primera-division-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Australia A League Predictions",
+      "slug": "a-league",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/a-league-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Austria Bundesliga Predictions",
+      "slug": "austrian-bundesliga",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/austrian-bundesliga-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Belgium First Division A Predictions",
+      "slug": "belgium-first-division-a",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/belgium-first-division-a-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Brazil Serie A Predictions",
+      "slug": "brazil-serie-a",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/brazil-serie-a-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Brazil Serie B Predictions",
+      "slug": "brazil-serie-b",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/brazil-serie-b-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Brazil Copa do Brasil Predictions",
+      "slug": "copa-do-brasil",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/copa-do-brasil-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Bulgaria First League Predictions",
+      "slug": "bulgaria-first-league",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/bulgaria-first-league-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "CAF Champions League Predictions",
+      "slug": "caf-champions-league",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/caf-champions-league-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "China Chinese Super League Predictions",
+      "slug": "chinese-super-league",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/chinese-super-league-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Colombia Categoria Primera A Predictions",
+      "slug": "colombia-categoria-primera-a",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/colombia-categoria-primera-a-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "CONMEBOL Copa Libertadores Predictions",
+      "slug": "copa-libertadores",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/copa-libertadores-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "CONMEBOL Copa Sudamericana Predictions",
+      "slug": "copa-sudamericana",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/copa-sudamericana-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Denmark Superliga Predictions",
+      "slug": "denmark-superliga",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/denmark-superliga-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "France Coupe de France Predictions",
+      "slug": "coupe-de-france",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/coupe-de-france-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Germany DFB Pokal Predictions",
+      "slug": "dfb-pokal",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/dfb-pokal-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Germany 2 Bundesliga Predictions",
+      "slug": "2-bundesliga",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/2-bundesliga-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Greece Super League 1 Predictions",
+      "slug": "greece-super-league-1",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/greece-super-league-1-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Ireland Premier Division Predictions",
+      "slug": "irish-premier-division",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/irish-premier-division-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Italy Coppa Italia Predictions",
+      "slug": "coppa-italia",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/coppa-italia-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Italy Serie B Predictions",
+      "slug": "serie-b",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/serie-b-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Japan J1 League Predictions",
+      "slug": "j1-league",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/j1-league-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Mexico Liga MX Predictions",
+      "slug": "liga-mx",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/liga-mx-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Netherlands Eredivisie Predictions",
+      "slug": "eredivisie",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/eredivisie-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Norway Eliteserien Predictions",
+      "slug": "eliteserien",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/eliteserien-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Peru Liga 1 Predictions",
+      "slug": "peru-liga-1",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/peru-liga-1-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Poland Ekstraklasa Predictions",
+      "slug": "extraklasa",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/extraklasa-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Portugal Primeira Liga Predictions",
+      "slug": "primeira-liga",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/primeira-liga-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Romania Liga I Predictions",
+      "slug": "romania-liga-i",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/romania-liga-i-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Scottish Premiership Predictions",
+      "slug": "scottish-premiership",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/scottish-premiership-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "South Korea K League 1 Predictions",
+      "slug": "k-league-1",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/k-league-1-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Spain Copa del Rey Predictions",
+      "slug": "copa-del-rey",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/copa-del-rey-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Spain La Liga 2 Predictions",
+      "slug": "la-liga-2",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/la-liga-2-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Sweden Allsvenskan Predictions",
+      "slug": "allsvenskan",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/allsvenskan-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Switzerland Super League Predictions",
+      "slug": "swiss-super-league",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/swiss-super-league-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "Turkey Super Lig Predictions",
+      "slug": "super-lig",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/super-lig-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "UEFA Europa Conference League Predictions",
+      "slug": "europa-conference-league",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/europa-conference-league-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "UEFA Nations League Predictions",
+      "slug": "uefa-nations-league",
+      "country": "",
+      "links": {
+        "sportsgambler_link": "https://www.sportsgambler.com/betting-tips/football/uefa-nations-league-predictions/"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "sportsgambler"
+      ]
+    },
+    {
+      "name": "La Liga",
+      "slug": "la-liqa",
+      "country": "",
+      "links": {
+        "misli_link": "https://www.misli.az/idman-novleri/futbol"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "misli"
+      ]
+    },
+    {
+      "name": "Bundesliga",
+      "slug": "bundesliqa",
+      "country": "",
+      "links": {
+        "misli_link": "https://www.misli.az/idman-novleri/futbol"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "misli"
+      ]
+    },
+    {
+      "name": "Serie A",
+      "slug": "seriya-a",
+      "country": "",
+      "links": {
+        "misli_link": "https://www.misli.az/idman-novleri/futbol"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "misli"
+      ]
+    },
+    {
+      "name": "Ligue 1",
+      "slug": "liqa-1",
+      "country": "",
+      "links": {
+        "misli_link": "https://www.misli.az/idman-novleri/futbol"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "misli"
+      ]
+    },
+    {
+      "name": "Primeira Liga",
+      "slug": "primeyra-liqa",
+      "country": "",
+      "links": {
+        "misli_link": "https://www.misli.az/idman-novleri/futbol"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "misli"
+      ]
+    },
+    {
+      "name": "Eredivisie",
+      "slug": "erediviziya",
+      "country": "",
+      "links": {
+        "misli_link": "https://www.misli.az/idman-novleri/futbol"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "misli"
+      ]
+    },
+    {
+      "name": "Brasileirao",
+      "slug": "seriya-a",
+      "country": "",
+      "links": {
+        "misli_link": "https://www.misli.az/idman-novleri/futbol"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "misli"
+      ]
+    },
+    {
+      "name": "MLS",
+      "slug": "mls",
+      "country": "",
+      "links": {
+        "misli_link": "https://www.misli.az/idman-novleri/futbol"
+      },
+      "teams": [],
+      "aliases": [],
+      "sources": [
+        "misli"
+      ]
+    }
+  ]
+}

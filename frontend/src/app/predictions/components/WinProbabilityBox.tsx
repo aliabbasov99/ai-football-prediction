@@ -6,13 +6,13 @@ export function WinProbabilityBox({ item }: { item: PredictionItem }) {
   const p = item.predictions;
   if (!p) return null;
 
-  const home = p.betimate_home_win ?? p.betimate_stats?.home_win;
-  const draw = p.betimate_draw ?? p.betimate_stats?.draw;
-  const away = p.betimate_away_win ?? p.betimate_stats?.away_win;
+  const home = p.betimate_stats?.win_pct?.home ?? p.betimate_stats?.home_win;
+  const draw = p.betimate_stats?.win_pct?.draw ?? p.betimate_stats?.draw;
+  const away = p.betimate_stats?.win_pct?.away ?? p.betimate_stats?.away_win;
 
-  const oddslotHome = p.oddslot_stats?.home_percent ?? p.oddslot_home_chance;
-  const oddslotAway = p.oddslot_stats?.away_percent ?? p.oddslot_away_chance;
-  const wcProb = p.wincomparator_stats?.["1x2"]?.probability;
+  const oddslotHome = p.oddslot_stats?.home_percent;
+  const oddslotAway = p.oddslot_stats?.away_percent;
+  const wcProb = p.wincomparator_stats?.probability;
 
   const hasBetimate = home || draw || away;
   if (!hasBetimate && !oddslotHome && !wcProb) return null;

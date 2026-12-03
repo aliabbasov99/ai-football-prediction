@@ -558,5 +558,115 @@ class DataService:
         self._set_cache(cache_key, result)
         return result
 
+    # ---------------------------------------------------------------
+    # Top / Bottom proqnoz matclari
+    # ---------------------------------------------------------------
+
+    @staticmethod
+    def _resolve_position(
+        pos_map: Dict[str, int], team_name: str
+    ) -> Optional[int]:
+        """Find a team's row in the standings by name.
+
+        The scrapers spell club names differently from the standings table
+        ("Manchester City" vs "Man City"), so an exact lookup is tried first
+        and a containment match after.
+        """
+        if not team_name:
+            return None
+        direct = pos_map.get(team_name.lower())
+        if direct is not None:
+            return direct
+        for db_name, pos in pos_map.items():
+            if team_name.lower() in db_name or db_name in team_name.lower():
+                return pos
+        return None
+
+    def _standings_positions(self) -> Dict[str, Dict[str, int]]:
+        """league_name -> {lowercased team name: rank}"""
+        league_pos: Dict[str, Dict[str, int]] = {}
+        for s in self.db["standings"].find(
+            {},
+            {"league_name": 1, "team": 1, "team_name": 1, "rank": 1},
+        ):
+            league_name = s.get("league_name", "")
+            if not league_name:
+                continue
+            team = s.get("team") or s.get("team_name")
+            if not team:
+                continue
+            try:
+                rank = int(s.get("rank"))
+            except (TypeError, ValueError):
+                continue
+            if rank <= 0:
+                continue
+            league_pos.setdefault(league_name, {})[str(team).lower()] = rank
+        return league_pos
+
+    async def get_top_bottom_predictions(
+        self, top_n: int = 3, bottom_n: int = 3, limit: int = 200
+    ) -> List[Dict[str, Any]]:
+        """Upcoming fixtures between a league's top-N and bottom-N teams.
+
+        Returns the exact same shape as get_predictions() plus the league
+        position of each side, so the top/bottom page can reuse the
+        predictions page's row component (odds columns + expandable stats)
+        instead of a second, thinner card.
+        """
+        cache_key = f"top_bottom_predictions_{top_n}_{bottom_n}_{limit}"
+        cached = self._get_cache(cache_key)
+        if cached:
+            return cached
+
+        league_pos = self._standings_positions()
+        if not league_pos:
+            return []
+
+        name_to_slug = {v["name"]: k for k, v in LEAGUE_SLUGS.items()}
+        for c in self.db["leagues_config"].find({}, {"name": 1, "slug": 1}):
+            name = c.get("name")
+            if name and name not in name_to_slug:
+                name_to_slug[name] = c.get("slug") or name
+
+        result: List[Dict[str, Any]] = []
+        for item in await self.get_predictions():
+            league_name = item.get("league_name", "")
+            pos_map = league_pos.get(league_name)
+            if not pos_map:
+                continue
+
+            total = len(pos_map)
+            if total <= top_n + bottom_n:
+                continue
+
+            home_pos = self._resolve_position(pos_map, item.get("home_team", ""))
+            away_pos = self._resolve_position(pos_map, item.get("away_team", ""))
+            if home_pos is None or away_pos is None:
+                continue
+
+            home_is_top = home_pos <= top_n
+            away_is_top = away_pos <= top_n
+            home_is_bottom = home_pos > total - bottom_n
+            away_is_bottom = away_pos > total - bottom_n
+
+            if not ((home_is_top and away_is_bottom) or (home_is_bottom and away_is_top)):
+                continue
+
+            enriched = dict(item)
+            enriched["home_position"] = home_pos
+            enriched["away_position"] = away_pos
+            enriched["league_size"] = total
+            enriched["league_slug"] = name_to_slug.get(league_name, league_name)
+            enriched["top_n"] = top_n
+            enriched["bottom_n"] = bottom_n
+            result.append(enriched)
+
+            if len(result) >= limit:
+                break
+
+        self._set_cache(cache_key, result)
+        return result
+
 
 data_service = DataService()

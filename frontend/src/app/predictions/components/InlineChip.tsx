@@ -47,15 +47,18 @@ export function InlineChip({
     <button
       onClick={onClick}
       title={title}
-      disabled={!value}
+      /* Kilitli düymələr kliklənə bilər — klik statistikanı açır. Əmsal isə
+         seçildiyində itməməlidir, ona görə "disabled" yalnız onClick yoxdur
+         verilir. */
+      disabled={!onClick}
       className={cn(
         "inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] transition-colors",
         selected
-          ? "bg-brand text-base"
+          ? "bg-brand text-base hover:brightness-110"
           : "bg-surface-2 hover:bg-surface-3 disabled:cursor-not-allowed disabled:opacity-45",
       )}
     >
-      {selected ? <span className="font-semibold">{label}</span> : content}
+      {content}
     </button>
   );
 }
